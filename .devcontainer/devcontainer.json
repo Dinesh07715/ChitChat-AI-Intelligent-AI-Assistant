@@ -1,0 +1,24 @@
+{
+  "name": "ChitChat AI",
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21",
+      "installMaven": "true",
+      "mavenVersion": "3.9.9"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "forwardPorts": [8080, 5173],
+  "portsAttributes": {
+    "8080": { "label": "ChitChat Backend", "onAutoForward": "notify" },
+    "5173": { "label": "ChitChat Frontend", "onAutoForward": "openBrowser" }
+  },
+  "postCreateCommand": "cd frontend && npm install",
+  "remoteEnv": {
+    "JAVA_HOME": "/usr/local/sdkman/candidates/java/current",
+    "FRONTEND_URL": "http://localhost:5173"
+  }
+}
